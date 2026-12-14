@@ -9,12 +9,16 @@ from src.analytics import (
     calculate_kpis,
     gateway_performance,
 )
+from api.business_impact import router as business_impact_router
+from api.root_cause import router as root_cause_router
 from api.incidents import router as incidents_router
 from api.anomalies import router as anomalies_router
 
 app = FastAPI(title="Smart Operations Platform")
 app.include_router(anomalies_router)
 app.include_router(incidents_router)
+app.include_router(root_cause_router)
+app.include_router(business_impact_router)
 @app.get("/")
 def home():
     return {

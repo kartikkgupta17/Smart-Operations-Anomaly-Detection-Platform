@@ -66,7 +66,6 @@ def prepare_features(df):
 
 def detect_anomalies(df):
     features = prepare_features(df)
-
     valid_rows = features.notna().all(axis=1)
     results = df.loc[valid_rows].copy()
     features = features.loc[valid_rows]
